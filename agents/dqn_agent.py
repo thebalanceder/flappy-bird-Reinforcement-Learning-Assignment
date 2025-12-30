@@ -1,4 +1,5 @@
 import numpy as np
+import os
 import torch
 from torch import nn
 import torch.nn.functional as F
@@ -11,7 +12,8 @@ class NeuralNetwork(nn.Module):
     def __init__(self):
         super(NeuralNetwork, self).__init__()
         self.linear1 = nn.Linear(3, 128)
-        self.linear2 = nn.Linear(128, 2)
+        # Output size 3 → actions: 0=free-fall, 1=single-jump, 2=double-jump
+        self.linear2 = nn.Linear(128, 3)
 
     def forward(self, x):
         y = self.linear2(F.relu(self.linear1(x)))
@@ -49,7 +51,7 @@ class DQN_agent:
             with torch.no_grad():
                 return self.model(state).data.max(0)[1].detach().cpu().item()
         else:
-            return torch.randint(2,(1,))[0].item()
+            return torch.randint(3,(1,))[0].item()
 
     def train(self):
         if len(self.buffer[0]) < self.batch_size:

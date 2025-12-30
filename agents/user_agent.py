@@ -14,7 +14,12 @@ class User_agent:
             if event.type == KEYDOWN:
                 if event.key == K_SPACE or event.key == K_UP:
                     return 1
+                if event.key == K_DOWN or event.key == K_RCTRL or event.key == K_LCTRL:
+                    return 2
         # Continuous flap if holding space/UP
         if keys[K_SPACE] or keys[K_UP]:
             return 1
+        # Hold down for double-jump
+        if keys[K_DOWN] or keys[K_RCTRL] or keys[K_LCTRL]:
+            return 2
         return 0

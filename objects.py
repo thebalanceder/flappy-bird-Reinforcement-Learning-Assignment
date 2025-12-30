@@ -31,6 +31,10 @@ class Bird:
     def bump(self):
         self.speed = -SPEED
 
+    def double_bump(self):
+        # stronger upward impulse for double-jump
+        self.speed = -SPEED * 1.8
+
     def draw(self, screen):
         screen.blit(self.image, self.pos)
 

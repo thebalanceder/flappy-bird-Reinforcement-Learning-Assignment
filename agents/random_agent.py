@@ -5,8 +5,10 @@ class Random_agent:
         pass
 
     def act(self, state, train):
-        prob = np.random.randint(0,12)
-        if prob < 1:
-            return 1
-        else:
-            return 0
+        # Prefer free-fall, occasionally single or double jump
+        prob = np.random.randint(0, 100)
+        if prob < 5:
+            return 2  # double jump (rare)
+        if prob < 20:
+            return 1  # single jump (infrequent)
+        return 0  # free-fall (most of the time)

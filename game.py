@@ -203,8 +203,15 @@ class Game:
 
             state = self.game_state()
             action = self.agent.act(state, self.train)
+            # Actions: 0 = free-fall, 1 = single jump, 2 = double jump
             if action == 1:
                 self.bird.bump()
+            elif action == 2:
+                # double jump impulse
+                if hasattr(self.bird, 'double_bump'):
+                    self.bird.double_bump()
+                else:
+                    self.bird.bump()
             if action == -1:
                 active = False
 
@@ -269,6 +276,17 @@ class Game:
 
         self.train = True
         print("Starting DQN training with live visualization...")
+
+        # Apply hyperparameters to agent if provided
+        if isinstance(hyperparameter, dict):
+            if "gamma" in hyperparameter:
+                self.agent.gamma = hyperparameter["gamma"]
+            if "batch_size" in hyperparameter:
+                self.agent.batch_size = hyperparameter["batch_size"]
+            if "lr" in hyperparameter:
+                # update optimizer with new learning rate
+                self.agent.lr = hyperparameter["lr"]
+                self.agent.optimizer = torch.optim.Adam(self.agent.model.parameters(), lr=self.agent.lr)
 
         for ep in range(1, episodes + 1):
             self.current_episode = ep
